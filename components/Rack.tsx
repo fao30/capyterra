@@ -12,12 +12,14 @@ export default function Rack() {
   const [active, setActive] = useState(0);
   const [pulled, setPulled] = useState<number | null>(null);
   const [size, setSize] = useState("L");
+  const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
     if (!stageRef.current) return;
     rack.current = createRack(stageRef.current, products, {
       onActive: (i: number) => setActive(i),
       onPull: (i: number | null) => setPulled(i),
+      onZoom: (z: number) => setZoom(z),
     });
     return () => rack.current?.destroy();
   }, []);
@@ -49,6 +51,14 @@ export default function Rack() {
         <button className="arrow" onClick={() => rack.current?.next()} aria-label="Next shirt" disabled={active === products.length - 1}>→</button>
       </div>
       <p className={`hint ${pulled !== null ? "is-hidden" : ""}`}>Drag the hangers left and right · tap or pull a shirt down to take a closer look</p>
+
+      {/* zoom controls for the pulled shirt */}
+      <div className={`zoom-bar ${pulled !== null ? "is-open" : ""}`} data-rk-ignore aria-hidden={pulled === null}>
+        <button onClick={() => rack.current?.zoomOut()} disabled={zoom <= 1.01} aria-label="Zoom out">−</button>
+        <span>{Math.round(zoom * 100)}%</span>
+        <button onClick={() => rack.current?.zoomIn()} disabled={zoom >= 3.19} aria-label="Zoom in">+</button>
+        {zoom > 1.01 && <button className="zoom-reset" onClick={() => rack.current?.resetZoom()}>Reset</button>}
+      </div>
 
       {/* detail panel for the pulled shirt */}
       <aside className={`detail ${pulled !== null ? "is-open" : ""}`} aria-hidden={pulled === null} data-rk-ignore>
@@ -88,7 +98,7 @@ export default function Rack() {
             </>
           )}
           <button className="back-link" onClick={() => rack.current?.release()}>← Put it back on the rack</button>
-          <p className="tip">Tap or drag the shirt sideways to turn it around.</p>
+          <p className="tip">Tap the shirt or use + to zoom in · drag sideways to turn it around.</p>
         </div>
       </aside>
     </section>
