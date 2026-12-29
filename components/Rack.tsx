@@ -82,7 +82,7 @@ export default function Rack() {
             <p className="meaning">{p.meaning}</p>
             <p className="landmarks">{p.landmarks}</p>
             <p className="desc">
-              Oversized fit, heavyweight cotton. A detailed pen-and-ink sketch of {p.name} on the back,
+              Oversized fit in heavyweight 20s combed cotton: thick, soft and structured. A detailed pen-and-ink sketch of {p.name} on the back,
               a small line icon on the chest, and our capybara woven label at the hem.
             </p>
             <div className="price">{formatPrice(p.price)}</div>
