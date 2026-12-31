@@ -6,7 +6,7 @@ const serif = Crimson_Text({ subsets: ["latin"], weight: ["400", "600"], style: 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Capyterra — open heart, open road",
+  title: "Capyterra | open heart, open road",
   description: "Oversized city tees with pen-and-ink sketches of Tbilisi, Samarkand, Cape Town and Riga.",
 };
 

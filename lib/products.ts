@@ -29,7 +29,7 @@ export const products: Product[] = [
     country: "Uzbekistan",
     front: "/tees/samarkand-front.webp",
     back: "/tees/samarkand-back.webp",
-    saying: "Samarqand — sayqali roʻyi zamin",
+    saying: "Samarqand - sayqali roʻyi zamin",
     meaning: "Samarkand, the jewel of the face of the earth.",
     landmarks: "Registan · Tilya-Kori Madrasa · Sher-Dor Madrasa",
   },
